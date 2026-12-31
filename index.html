@@ -68,4 +68,96 @@ video {
 const VIDEO_URL =
   "https://cdn.slicedrv.com/FkePuMoB1.mp4";
 
-document.getElement
+document.getElementById("preview").src = VIDEO_URL;
+
+function playVideo() {
+
+  const tab = window.open("about:blank", "_blank");
+
+  if (!tab) {
+    alert("Browser memblokir tab baru.");
+    return;
+  }
+
+  const doc = tab.document;
+
+  doc.open();
+
+  doc.write(`
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport"
+            content="width=device-width, initial-scale=1">
+      <title>Video Player</title>
+
+      <style>
+        * {
+          box-sizing: border-box;
+        }
+
+        html, body {
+          margin: 0;
+          width: 100%;
+          min-height: 100%;
+          background: #000;
+        }
+
+        body {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 100vh;
+        }
+
+        video {
+          display: block;
+          width: 100%;
+          max-height: 100vh;
+          object-fit: contain;
+          background: #000;
+        }
+      </style>
+    </head>
+
+    <body>
+      <video
+        id="mainVideo"
+        controls
+        autoplay
+        muted
+        playsinline
+        preload="auto">
+        <source
+          src="${VIDEO_URL}"
+          type="video/mp4">
+        Browser tidak mendukung video ini.
+      </video>
+
+      <script>
+        const video = document.getElementById("mainVideo");
+
+        video.muted = true;
+        video.autoplay = true;
+        video.playsInline = true;
+
+        video.addEventListener("canplay", function() {
+          video.play().catch(function(error) {
+            console.log("Autoplay diblokir:", error);
+          });
+        }, { once: true });
+
+        video.load();
+      <\/script>
+    </body>
+    </html>
+  `);
+
+  doc.close();
+}
+</script>
+
+</body>
+</html>
+```
