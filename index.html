@@ -2,64 +2,58 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Video Player</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Blank Test</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      padding: 20px;
-      background: #111;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #111;
+  color: white;
+  font-family: Arial, sans-serif;
+}
 
-    .container {
-      max-width: 900px;
-      margin: 30px auto;
-      text-align: center;
-    }
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  text-align: center;
+}
 
-    .preview {
-      position: relative;
-      width: 100%;
-      background: #000;
-      overflow: hidden;
-      border-radius: 10px;
-    }
+.preview {
+  position: relative;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+}
 
-    video {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 80vh;
-      object-fit: contain;
-    }
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+}
 
-    .play-button {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 75px;
-      height: 75px;
-      border: none;
-      border-radius: 50%;
-      background: #e50914;
-      color: white;
-      font-size: 30px;
-      cursor: pointer;
-    }
-
-    .play-button:hover {
-      background: #b80710;
-    }
-  </style>
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75px;
+  height: 75px;
+  border: 0;
+  border-radius: 50%;
+  background: #e50914;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+}
+</style>
 </head>
 
 <body>
@@ -75,60 +69,53 @@
 </div>
 
 <script>
-  const params = new URLSearchParams(window.location.search);
-  const mov = params.get("mov");
+const params = new URLSearchParams(location.search);
+const mov = params.get("mov");
 
-  const video = document.getElementById("previewVideo");
+const video = document.getElementById("previewVideo");
 
-  if (mov && /^[a-zA-Z0-9_-]+$/.test(mov)) {
-    video.src = "https://cdn.slicedrv.com/" +
-                encodeURIComponent(mov) + ".mp4";
+if (mov && /^[a-zA-Z0-9_-]+$/.test(mov)) {
+  video.src = "https://cdn.slicedrv.com/" +
+              encodeURIComponent(mov) + ".mp4";
 
-    video.addEventListener("loadedmetadata", function () {
-      video.currentTime = Math.min(1, video.duration || 1);
-    }, { once: true });
+  video.addEventListener("loadedmetadata", function() {
+    video.currentTime = Math.min(1, video.duration || 1);
+  }, { once: true });
+}
+
+function playVideo() {
+  if (!mov || !/^[a-zA-Z0-9_-]+$/.test(mov)) {
+    alert("ID video tidak valid");
+    return;
   }
 
-  function playVideo() {
-    if (!mov || !/^[a-zA-Z0-9_-]+$/.test(mov)) {
-      alert("ID video tidak valid");
-      return;
-    }
+  const tab = window.open("about:blank", "_blank");
 
-    const playerUrl =
-      "https://seconlaura-lang.github.io/video-player/player.html?mov=" +
-      encodeURIComponent(mov);
-
-    const newTab = window.open("about:blank", "_blank");
-
-    if (!newTab) {
-      alert("Browser memblokir tab baru.");
-      return;
-    }
-
-    const safeUrl = playerUrl.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-
-    newTab.document.open();
-    newTab.document.write(`
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Video Player</title>
-      </head>
-      <body style="margin:0;background:#111;color:white;font-family:Arial">
-        <p style="padding:20px">
-          Silakan buka player melalui tautan berikut:
-        </p>
-        <a href="${safeUrl}" style="color:white;padding:20px">
-          Buka Video Player
-        </a>
-      </body>
-      </html>
-    `);
-    newTab.document.close();
+  if (!tab) {
+    alert("Tab baru diblokir browser.");
+    return;
   }
+
+  tab.document.open();
+
+  tab.document.write(`
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>About Blank Test</title>
+    </head>
+    <body style="background:#111;color:white;font-family:Arial;text-align:center;padding:30px">
+      <h2>About Blank Berhasil</h2>
+      <p>Tab pengujian berhasil dibuka.</p>
+      <p>Alamat tab: about:blank</p>
+    </body>
+    </html>
+  `);
+
+  tab.document.close();
+}
 </script>
 
 </body>
