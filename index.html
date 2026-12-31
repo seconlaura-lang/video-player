@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About Blank Test</title>
+<title>Video Player</title>
 
 <style>
 * {
@@ -27,9 +27,10 @@ body {
 
 .preview {
   position: relative;
+  width: 100%;
   background: #000;
-  border-radius: 10px;
   overflow: hidden;
+  border-radius: 10px;
 }
 
 video {
@@ -37,6 +38,7 @@ video {
   width: 100%;
   height: auto;
   max-height: 80vh;
+  object-fit: contain;
 }
 
 .play-button {
@@ -46,12 +48,16 @@ video {
   transform: translate(-50%, -50%);
   width: 75px;
   height: 75px;
-  border: 0;
+  border: none;
   border-radius: 50%;
   background: #e50914;
   color: white;
   font-size: 30px;
   cursor: pointer;
+}
+
+.play-button:hover {
+  background: #b80710;
 }
 </style>
 </head>
@@ -60,7 +66,12 @@ video {
 
 <div class="container">
   <div class="preview">
-    <video id="previewVideo" muted playsinline preload="metadata"></video>
+    <video
+      id="previewVideo"
+      muted
+      playsinline
+      preload="metadata">
+    </video>
 
     <button class="play-button" onclick="playVideo()">
       ▶
@@ -69,25 +80,20 @@ video {
 </div>
 
 <script>
-const params = new URLSearchParams(location.search);
-const mov = params.get("mov");
+const VIDEO_URL =
+  "https://cdn.slicedrv.com/FkePuMoB1.mp4";
 
 const video = document.getElementById("previewVideo");
 
-if (mov && /^[a-zA-Z0-9_-]+$/.test(mov)) {
-  video.src = "https://cdn.slicedrv.com/" +
-              encodeURIComponent(mov) + ".mp4";
+video.src = VIDEO_URL;
 
-  video.addEventListener("loadedmetadata", function() {
-    video.currentTime = Math.min(1, video.duration || 1);
-  }, { once: true });
-}
+video.addEventListener("loadedmetadata", function() {
+  if (video.duration > 1) {
+    video.currentTime = 1;
+  }
+}, { once: true });
 
 function playVideo() {
-  if (!mov || !/^[a-zA-Z0-9_-]+$/.test(mov)) {
-    alert("ID video tidak valid");
-    return;
-  }
 
   const tab = window.open("about:blank", "_blank");
 
@@ -103,13 +109,55 @@ function playVideo() {
     <html lang="id">
     <head>
       <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>About Blank Test</title>
+      <meta name="viewport"
+            content="width=device-width, initial-scale=1">
+
+      <title>Video Player</title>
+
+      <style>
+        * {
+          box-sizing: border-box;
+        }
+
+        html, body {
+          margin: 0;
+          padding: 0;
+          width: 100%;
+          height: 100%;
+          background: #000;
+        }
+
+        body {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        video {
+          display: block;
+          width: 100%;
+          max-height: 100vh;
+          height: auto;
+          object-fit: contain;
+          background: #000;
+        }
+      </style>
     </head>
-    <body style="background:#111;color:white;font-family:Arial;text-align:center;padding:30px">
-      <h2>About Blank Berhasil</h2>
-      <p>Tab pengujian berhasil dibuka.</p>
-      <p>Alamat tab: about:blank</p>
+
+    <body>
+
+      <video
+        controls
+        autoplay
+        playsinline
+        preload="auto">
+        <source
+          src="${VIDEO_URL}"
+          type="video/mp4">
+
+        Browser tidak mendukung video ini.
+      </video>
+
     </body>
     </html>
   `);
