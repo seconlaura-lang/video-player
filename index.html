@@ -68,7 +68,8 @@ video {
 const VIDEO_URL =
   "https://cdn.slicedrv.com/FkePuMoB1.mp4";
 
-document.getElementById("preview").src = VIDEO_URL;
+const preview = document.getElementById("preview");
+preview.src = VIDEO_URL;
 
 function playVideo() {
 
@@ -90,6 +91,7 @@ function playVideo() {
       <meta charset="UTF-8">
       <meta name="viewport"
             content="width=device-width, initial-scale=1">
+
       <title>Video Player</title>
 
       <style>
@@ -99,6 +101,7 @@ function playVideo() {
 
         html, body {
           margin: 0;
+          padding: 0;
           width: 100%;
           min-height: 100%;
           background: #000;
@@ -122,6 +125,7 @@ function playVideo() {
     </head>
 
     <body>
+
       <video
         id="mainVideo"
         controls
@@ -129,9 +133,7 @@ function playVideo() {
         muted
         playsinline
         preload="auto">
-        <source
-          src="${VIDEO_URL}"
-          type="video/mp4">
+        <source src="${VIDEO_URL}" type="video/mp4">
         Browser tidak mendukung video ini.
       </video>
 
@@ -142,14 +144,17 @@ function playVideo() {
         video.autoplay = true;
         video.playsInline = true;
 
-        video.addEventListener("canplay", function() {
-          video.play().catch(function(error) {
+        video.load();
+
+        const playPromise = video.play();
+
+        if (playPromise !== undefined) {
+          playPromise.catch(function(error) {
             console.log("Autoplay diblokir:", error);
           });
-        }, { once: true });
-
-        video.load();
+        }
       <\/script>
+
     </body>
     </html>
   `);
