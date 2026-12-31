@@ -65,8 +65,22 @@ video {
 </div>
 
 <script>
-const VIDEO_URL =
-  "https://cdn.slicedrv.com/FkePuMoB1.mp4";
+const params = new URLSearchParams(window.location.search);
+const mov = params.get("mov");
+
+if (!mov || !/^[a-zA-Z0-9_-]+$/.test(mov)) {
+  alert("ID video tidak valid");
+}
+
+const VIDEO_URL = mov
+  ? "https://cdn.slicedrv.com/" + encodeURIComponent(mov) + ".mp4"
+  : "";
+
+const preview = document.getElementById("preview");
+
+if (VIDEO_URL) {
+  preview.src = VIDEO_URL;
+}
 
 const preview = document.getElementById("preview");
 preview.src = VIDEO_URL;
