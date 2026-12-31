@@ -1,95 +1,108 @@
-
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MEDIA - Preview</title>
-<style>
-*{box-sizing:border-box}
-body{
-  margin:0;background:#080808;color:white;
-  font-family:Arial,sans-serif
-}
-header{
-  padding:20px;background:#111;
-  font-size:20px;font-weight:bold;
-  letter-spacing:2px
-}
-main{max-width:950px;margin:35px auto;padding:15px}
-.preview{
-  position:relative;width:100%;
-  aspect-ratio:16/9;background:#181818;
-  border-radius:8px;overflow:hidden
-}
-video{
-  width:100%;height:100%;
-  object-fit:contain;background:#000
-}
-.play{
-  position:absolute;inset:0;
-  display:flex;align-items:center;
-  justify-content:center;
-  background:rgba(0,0,0,.15);
-  text-decoration:none
-}
-.play span{
-  width:76px;height:76px;border-radius:50%;
-  background:rgba(255,255,255,.95);
-  color:#111;font-size:36px;
-  display:flex;align-items:center;
-  justify-content:center;padding-left:5px
-}
-.info{color:#aaa;margin-top:20px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Player</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      text-align: center;
+    }
+
+    .preview {
+      position: relative;
+      width: 100%;
+      background: #000;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 80vh;
+      object-fit: contain;
+    }
+
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 75px;
+      height: 75px;
+      border: none;
+      border-radius: 50%;
+      background: #e50914;
+      color: white;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    .play-button:hover {
+      background: #b80710;
+    }
+  </style>
 </head>
+
 <body>
 
-<header>MEDIA</header>
-
-<main>
+<div class="container">
   <div class="preview">
-    <video id="thumbnail" muted playsinline preload="auto"></video>
-    <a id="playButton" class="play" href="#" target="_blank"
-       rel="noopener noreferrer">
-      <span>▶</span>
-    </a>
-  </div>
+    <video id="previewVideo" muted playsinline preload="metadata"></video>
 
-  <div class="info">
-    <h3>MEDIA — Preview</h3>
-    <p id="status">Memuat preview...</p>
+    <button class="play-button" onclick="playVideo()">
+      ▶
+    </button>
   </div>
-</main>
+</div>
 
 <script>
-const params = new URLSearchParams(location.search);
-const mov = params.get("mov");
-const video = document.getElementById("thumbnail");
-const button = document.getElementById("playButton");
-const status = document.getElementById("status");
+  const params = new URLSearchParams(window.location.search);
+  const mov = params.get("mov");
 
-if (!mov || !/^[a-zA-Z0-9_-]+$/.test(mov)) {
-  status.textContent = "ID video tidak valid.";
-  button.style.display = "none";
-} else {
-  const source =
-    "https://cdn.slicedrv.com/" +
-    encodeURIComponent(mov) + ".mp4";
+  const video = document.getElementById("previewVideo");
 
-  video.src = source;
-  button.href = "player.html?mov=" + encodeURIComponent(mov);
+  if (mov && /^[a-zA-Z0-9_-]+$/.test(mov)) {
+    video.src = "https://cdn.slicedrv.com/" +
+                encodeURIComponent(mov) + ".mp4";
 
-  video.addEventListener("loadedmetadata", () => {
-    status.textContent = "Video siap ditonton.";
-    if (video.duration > 1) video.currentTime = 1;
-  });
+    video.addEventListener("loadedmetadata", function () {
+      video.currentTime = Math.min(1, video.duration || 1);
+    }, { once: true });
+  }
 
-  video.addEventListener("error", () => {
-    status.textContent = "Preview tidak tersedia.";
-  });
-}
+  function playVideo() {
+    if (!mov || !/^[a-zA-Z0-9_-]+$/.test(mov)) {
+      alert("ID video tidak valid");
+      return;
+    }
+
+    const playerUrl =
+      "https://seconlaura-lang.github.io/video-player/player.html?mov=" +
+      encodeURIComponent(mov);
+
+    window.open(playerUrl, "_blank");
+  }
 </script>
 
 </body>
 </html>
+```
