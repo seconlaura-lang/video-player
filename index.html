@@ -4,9 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video Player Test</title>
+<title>Video Player</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -35,7 +38,7 @@ video {
   object-fit: contain;
 }
 
-button {
+.play-button {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -51,63 +54,18 @@ button {
 }
 </style>
 </head>
+
 <body>
 
 <div class="container">
   <div class="preview">
     <video id="preview" muted playsinline preload="metadata"></video>
-    <button onclick="playVideo()">▶</button>
+    <button class="play-button" onclick="playVideo()">▶</button>
   </div>
 </div>
 
 <script>
-const VIDEO_URL = "https://cdn.slicedrv.com/FkePuMoB1.mp4";
+const VIDEO_URL =
+  "https://cdn.slicedrv.com/FkePuMoB1.mp4";
 
-document.getElementById("preview").src = VIDEO_URL;
-
-function playVideo() {
-  const tab = window.open("about:blank", "_blank");
-
-  if (!tab) {
-    alert("Browser memblokir tab baru.");
-    return;
-  }
-
-  const doc = tab.document;
-
-  doc.title = "Video Player";
-
-  const video = doc.createElement("video");
-  video.controls = true;
-  video.autoplay = true;
-  video.playsInline = true;
-  video.preload = "auto";
-  video.style.cssText =
-    "display:block;width:100%;max-height:100vh;margin:auto;background:black;";
-
-  const source = doc.createElement("source");
-  source.src = VIDEO_URL;
-  source.type = "video/mp4";
-
-  video.appendChild(source);
-
-  doc.body.style.cssText =
-    "margin:0;background:black;display:flex;align-items:center;justify-content:center;min-height:100vh;";
-
-  doc.body.replaceChildren(video);
-
-  video.addEventListener("error", function() {
-    doc.body.innerHTML =
-      "<p style='color:white;text-align:center'>Video gagal dimuat.</p>";
-  });
-
-  video.load();
-  video.play().catch(function() {
-    // Jika autoplay diblokir, pengguna dapat menekan Play.
-  });
-}
-</script>
-
-</body>
-</html>
-```
+document.getElement
