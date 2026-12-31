@@ -99,7 +99,35 @@
       "https://seconlaura-lang.github.io/video-player/player.html?mov=" +
       encodeURIComponent(mov);
 
-    window.open(playerUrl, "_blank");
+    const newTab = window.open("about:blank", "_blank");
+
+    if (!newTab) {
+      alert("Browser memblokir tab baru.");
+      return;
+    }
+
+    const safeUrl = playerUrl.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+
+    newTab.document.open();
+    newTab.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Video Player</title>
+      </head>
+      <body style="margin:0;background:#111;color:white;font-family:Arial">
+        <p style="padding:20px">
+          Silakan buka player melalui tautan berikut:
+        </p>
+        <a href="${safeUrl}" style="color:white;padding:20px">
+          Buka Video Player
+        </a>
+      </body>
+      </html>
+    `);
+    newTab.document.close();
   }
 </script>
 
