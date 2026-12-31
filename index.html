@@ -65,26 +65,32 @@ video {
 </div>
 
 <script>
+/* AMBIL ID VIDEO DARI URL */
 const params = new URLSearchParams(window.location.search);
 const mov = params.get("mov");
 
+/* VALIDASI ID DAN BUAT URL VIDEO */
 if (!mov || !/^[a-zA-Z0-9_-]+$/.test(mov)) {
-  alert("ID video tidak valid");
+  document.body.innerHTML =
+    "<p style='color:white;text-align:center'>ID video tidak valid.</p>";
+  throw new Error("ID video tidak valid");
 }
 
-const VIDEO_URL = mov
-  ? "https://cdn.slicedrv.com/" + encodeURIComponent(mov) + ".mp4"
-  : "";
+const VIDEO_URL =
+  "https://cdn.slicedrv.com/" +
+  encodeURIComponent(mov) + ".mp4";
 
-const preview = document.getElementById("preview");
-
-if (VIDEO_URL) {
-  preview.src = VIDEO_URL;
-}
-
+/* PREVIEW VIDEO */
 const preview = document.getElementById("preview");
 preview.src = VIDEO_URL;
 
+preview.addEventListener("loadedmetadata", function() {
+  if (preview.duration > 1) {
+    preview.currentTime = 1;
+  }
+}, { once: true });
+
+/* BUKA TAB ABOUT:BLANK */
 function playVideo() {
 
   const tab = window.open("about:blank", "_blank");
@@ -160,13 +166,9 @@ function playVideo() {
 
         video.load();
 
-        const playPromise = video.play();
-
-        if (playPromise !== undefined) {
-          playPromise.catch(function(error) {
-            console.log("Autoplay diblokir:", error);
-          });
-        }
+        video.play().catch(function(error) {
+          console.log("Autoplay diblokir:", error);
+        });
       <\/script>
 
     </body>
